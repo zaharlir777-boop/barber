@@ -1,0 +1,405 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Фри лудка Зохера ⭐</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ background:#090a12;
+ color:white;
+ font-family:Arial,sans-serif;
+ min-height:100vh;
+}
+header{
+ background:#111321;
+ padding:20px;
+ border-bottom:1px solid #282c40;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:15px;
+}
+.logo{font-size:23px;font-weight:900;color:#ffd65a}
+.balance{
+ background:#20243a;
+ padding:12px 18px;
+ border-radius:12px;
+ color:#ffd65a;
+ font-weight:bold;
+}
+.container{max-width:1100px;margin:auto;padding:25px}
+.profile{
+ background:linear-gradient(120deg,#252b49,#171a2c);
+ padding:25px;
+ border-radius:18px;
+ margin-bottom:25px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:15px;
+ flex-wrap:wrap;
+}
+.profile h2{margin-bottom:8px}
+.muted{color:#a7abc0;font-size:13px}
+.tabs{
+ display:flex;
+ gap:10px;
+ overflow-x:auto;
+ margin-bottom:25px;
+}
+.tab{
+ padding:13px 20px;
+ border:1px solid #343953;
+ border-radius:10px;
+ background:#171a2b;
+ color:white;
+ cursor:pointer;
+ white-space:nowrap;
+}
+.tab.active{background:#ffd65a;color:#171717}
+.section{display:none}
+.section.active{display:block}
+h2.title{margin-bottom:20px;font-size:25px}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+ gap:16px;
+}
+.card{
+ background:#171a2b;
+ border:1px solid #303550;
+ padding:20px;
+ border-radius:16px;
+ text-align:center;
+}
+.emoji{font-size:55px;margin:12px}
+.card h3{margin:10px 0}
+.card p{color:#a7abc0;font-size:14px;margin:8px 0}
+.price{color:#ffd65a;font-weight:bold;margin:12px}
+button{
+ border:0;
+ background:#ffd65a;
+ color:#171717;
+ padding:12px 20px;
+ border-radius:9px;
+ cursor:pointer;
+ font-weight:bold;
+ transition:.2s;
+}
+button:hover{transform:scale(1.04);background:#ffe58d}
+button:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.game{
+ background:#171a2b;
+ border:1px solid #303550;
+ border-radius:16px;
+ padding:25px;
+ text-align:center;
+ margin-bottom:20px;
+}
+.result{
+ font-size:23px;
+ margin:20px 0;
+ min-height:35px;
+ color:#ffd65a;
+}
+input,select{
+ background:#252a40;
+ color:white;
+ border:1px solid #414866;
+ border-radius:8px;
+ padding:12px;
+ width:100%;
+ margin:10px 0;
+}
+footer{
+ text-align:center;
+ padding:30px;
+ color:#777d95;
+ font-size:12px;
+}
+.history{
+ background:#20243a;
+ padding:12px;
+ border-radius:8px;
+ margin:8px 0;
+ font-size:14px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">⭐ ФРИ ЛУДКА ЗОХЕРА</div>
+ <div class="balance">
+ ⭐ <span id="headerBalance">10000000</span>
+ </div>
+</header>
+
+<div class="container">
+
+<div class="profile">
+ <div>
+  <h2>👤 Игрок</h2>
+  <div class="muted">Добро пожаловать в Фри лудку Зохера!</div>
+ </div>
+ <div>
+  <div class="muted">Твой баланс</div>
+  <h2 style="color:#ffd65a">⭐ <span id="profileBalance">10000000</span></h2>
+ </div>
+</div>
+
+<div class="tabs">
+ <button class="tab active" onclick="showTab('home',this)">🏠 Главная</button>
+ <button class="tab" onclick="showTab('cases',this)">🎁 Кейсы</button>
+ <button class="tab" onclick="showTab('wheel',this)">🎡 Колесо</button>
+ <button class="tab" onclick="showTab('upgrade',this)">⚡ Апгрейд</button>
+ <button class="tab" onclick="showTab('profile',this)">👤 Профиль</button>
+</div>
+
+<!-- ГЛАВНАЯ -->
+<div class="section active" id="home">
+ <h2 class="title">🔥 Добро пожаловать!</h2>
+ <div class="game">
+  <div style="font-size:65px">⭐</div>
+  <h2>Твоя бесплатная лудка</h2>
+  <p class="muted" style="margin:15px">
+   Здесь тебя ждут кейсы, колесо удачи и апгрейды!
+  </p>
+  <h2 style="color:#ffd65a;margin:20px">10 000 000 ⭐</h2>
+  <p class="muted">Стартовый игровой баланс</p>
+ </div>
+
+ <div class="grid">
+  <div class="card">
+   <div class="emoji">🎁</div>
+   <h3>Кейсы</h3>
+   <p>Открывай кейсы и получай призы</p>
+   <button onclick="showTab('cases',document.querySelectorAll('.tab')[1])">Открыть</button>
+  </div>
+  <div class="card">
+   <div class="emoji">🎡</div>
+   <h3>Колесо удачи</h3>
+   <p>Испытай удачу!</p>
+   <button onclick="showTab('wheel',document.querySelectorAll('.tab')[2])">Играть</button>
+  </div>
+  <div class="card">
+   <div class="emoji">⚡</div>
+   <h3>Апгрейд</h3>
+   <p>Улучшай свои виртуальные призы</p>
+   <button onclick="showTab('upgrade',document.querySelectorAll('.tab')[3])">Улучшить</button>
+  </div>
+ </div>
+</div>
+
+<!-- КЕЙСЫ -->
+<div class="section" id="cases">
+ <h2 class="title">🎁 Магазин кейсов</h2>
+ <div class="grid">
+
+  <div class="card">
+   <div class="emoji">📦</div>
+   <h3>Обычный кейс</h3>
+   <p>Небольшие виртуальные призы</p>
+   <div class="price">1 000 ⭐</div>
+   <button onclick="openCase(1000,'Обычный')">Открыть</button>
+  </div>
+
+  <div class="card">
+   <div class="emoji">💎</div>
+   <h3>Алмазный кейс</h3>
+   <p>Больше виртуальных очков</p>
+   <div class="price">10 000 ⭐</div>
+   <button onclick="openCase(10000,'Алмазный')">Открыть</button>
+  </div>
+
+  <div class="card">
+   <div class="emoji">👑</div>
+   <h3>Королевский кейс</h3>
+   <p>Особые виртуальные награды</p>
+   <div class="price">50 000 ⭐</div>
+   <button onclick="openCase(50000,'Королевский')">Открыть</button>
+  </div>
+
+ </div>
+ <div class="game">
+  <h3>Результат открытия</h3>
+  <div class="result" id="caseResult">Ожидание открытия...</div>
+ </div>
+</div>
+
+<!-- КОЛЕСО -->
+<div class="section" id="wheel">
+ <h2 class="title">🎡 Колесо удачи</h2>
+ <div class="game">
+  <div style="font-size:100px">🎡</div>
+  <h2>Бесплатное вращение</h2>
+  <p class="muted">Один бесплатный запуск за сессию</p>
+  <div class="result" id="wheelResult">Нажми кнопку!</div>
+  <button id="wheelButton" onclick="spinWheel()">КРУТИТЬ КОЛЕСО</button>
+ </div>
+</div>
+
+<!-- АПГРЕЙД -->
+<div class="section" id="upgrade">
+ <h2 class="title">⚡ Апгрейд</h2>
+ <div class="game">
+  <div style="font-size:75px">⚡</div>
+  <h2>Улучшение виртуальных призов</h2>
+  <p class="muted">Потрать баллы и попробуй получить награду.</p>
+  <input id="upgradeAmount" type="number" placeholder="Количество звёзд" min="1">
+  <div class="result" id="upgradeResult">Готов к улучшению?</div>
+  <button onclick="upgrade()">УЛУЧШИТЬ</button>
+ </div>
+</div>
+
+<!-- ПРОФИЛЬ -->
+<div class="section" id="profile">
+ <h2 class="title">👤 Твой профиль</h2>
+ <div class="game">
+  <div style="font-size:65px">👤</div>
+  <h2>Игрок Зохера</h2>
+  <p class="muted">Уровень: Новичок</p>
+  <h2 style="color:#ffd65a;margin:20px">
+   ⭐ <span id="profileBalance2">10000000</span>
+  </h2>
+  <p class="muted">Твой виртуальный баланс</p>
+ </div>
+
+ <h3 style="margin-bottom:15px">📜 История операций</h3>
+ <div id="history"></div>
+
+ <button onclick="resetGame()" style="background:#e65d65;margin-top:20px">
+  Сбросить прогресс
+ </button>
+</div>
+
+</div>
+
+<footer>
+ ФРИ ЛУДКА ЗОХЕРА © 2026<br><br>
+ Все звёзды — виртуальные игровые баллы.
+ Не являются Telegram Stars, не покупаются и не выводятся.
+</footer>
+
+<script>
+let balance = 10000000;
+let wheelUsed = false;
+
+function format(n){
+ return Math.floor(n).toLocaleString('ru-RU');
+}
+
+function updateBalance(){
+ document.getElementById('headerBalance').textContent=format(balance);
+ document.getElementById('profileBalance').textContent=format(balance);
+ document.getElementById('profileBalance2').textContent=format(balance);
+}
+
+function showTab(id,button){
+ document.querySelectorAll('.section').forEach(x=>x.classList.remove('active'));
+ document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ if(button)button.classList.add('active');
+}
+
+function log(text){
+ const h=document.getElementById('history');
+ const div=document.createElement('div');
+ div.className='history';
+ div.textContent=text;
+ h.prepend(div);
+}
+
+function changeBalance(amount,reason){
+ balance+=amount;
+ updateBalance();
+ log(reason+' | '+(amount>=0?'+':'')+format(amount)+' ⭐');
+}
+
+function openCase(price,name){
+ if(balance<price){
+  document.getElementById('caseResult').textContent='Недостаточно звёзд!';
+  return;
+ }
+
+ changeBalance(-price,'Открытие '+name+' кейса');
+
+ // Виртуальная награда, не имеющая денежной стоимости.
+ const reward=Math.floor(Math.random()*price*1.8);
+ changeBalance(reward,'Награда из кейса');
+
+ document.getElementById('caseResult').textContent=
+ '🎉 Ты получил '+format(reward)+' ⭐!';
+}
+
+function spinWheel(){
+ if(wheelUsed){
+  document.getElementById('wheelResult').textContent='Бесплатное вращение уже использовано!';
+  return;
+ }
+
+ wheelUsed=true;
+ document.getElementById('wheelButton').disabled=true;
+
+ const prizes=[0,1000,5000,10000,25000,50000,100000];
+ const prize=prizes[Math.floor(Math.random()*prizes.length)];
+
+ changeBalance(prize,'Колесо удачи');
+
+ document.getElementById('wheelResult').textContent=
+ prize===0?'😢 Сегодня без награды':'🎉 Выигрыш: '+format(prize)+' ⭐!';
+}
+
+function upgrade(){
+ const input=document.getElementById('upgradeAmount');
+ const amount=Math.floor(Number(input.value));
+
+ if(!Number.isFinite(amount)||amount<=0){
+  document.getElementById('upgradeResult').textContent='Введи корректную сумму!';
+  return;
+ }
+
+ if(amount>balance){
+  document.getElementById('upgradeResult').textContent='Недостаточно звёзд!';
+  return;
+ }
+
+ changeBalance(-amount,'Апгрейд');
+
+ const success=Math.random()<0.45;
+
+ if(success){
+  const reward=amount*2;
+  changeBalance(reward,'Успешный апгрейд');
+  document.getElementById('upgradeResult').textContent=
+   '🔥 УСПЕХ! Получено '+format(reward)+' ⭐';
+ }else{
+  document.getElementById('upgradeResult').textContent=
+   'Попробуй ещё раз!';
+ }
+}
+
+function resetGame(){
+ if(confirm('Сбросить весь прогресс?')){
+  balance=10000000;
+  wheelUsed=false;
+  document.getElementById('wheelButton').disabled=false;
+  document.getElementById('history').innerHTML='';
+  document.getElementById('caseResult').textContent='Ожидание открытия...';
+  document.getElementById('wheelResult').textContent='Нажми кнопку!';
+  document.getElementById('upgradeResult').textContent='Готов к улучшению?';
+  updateBalance();
+ }
+}
+
+updateBalance();
+</script>
+
+</body>
+</html>
